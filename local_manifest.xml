@@ -10,7 +10,7 @@
 	<project name="GuidixX/vendor_xiaomi_peridot-miuicamera" path="vendor/xiaomi/peridot-miuicamera" remote="git-hub" revision="17" />
 
 	<!-- Device Tree -->
-	<project path="vendor/xiaomi/peridot" name="GuidixX/vendor_xiaomi_peridot" remote="git-hub" revision="17"/>
+	<project path="vendor/xiaomi/peridot" name="Regloom/vendor_xiaomi_peridot" remote="git-hub" revision="17"/>
 	<project path="device/xiaomi/peridot" name="Regloom/device_xiaomi_peridot" remote="git-hub" revision="GuidixX"/>
 	<!-- <project path="device/xiaomi/peridot" name="guidixx_device" remote="local" revision="GuidixX"/> -->
 	<!-- <project path="vendor/xiaomi/peridot" name="GuidixX/vendor_xiaomi_peridot" remote="git-hub" revision="16.2"/> -->
@@ -45,7 +45,7 @@
 	<project path="packages/apps/ViPER4AndroidFX" name="GuidixX/packages_apps_ViPER4AndroidFX" remote="git-hub" revision="v4a"/>
 
 	<!-- XTRA daemon: source-built /vendor/bin/xtra-daemon (GrapheneOS PSDS proxy, no QCC/OMA-DM).
-	     Pinned commit; patches 0006 (vendor) + 0007 (device) drop the prebuilt. -->
+	     Built via device/xiaomi/peridot; prebuilt dropped in Regloom/vendor_xiaomi_peridot. -->
 	<project path="external/peridot-xtra-daemon" name="Regloom/peridot-xtra-daemon" remote="git-hub" revision="main"/>
 
 	<!-- microG: GmsCore and Companion (FakeStore) as priv-apps. vendorsetup.sh downloads
