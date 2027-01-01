@@ -15,11 +15,11 @@
 MANIFEST_DIR=${MANIFEST_DIR:-../peridot_manifest}
 
 echo "====== Sync ======"
-repo sync --force-sync
+repo sync --force-sync || exit 1
 
 echo "====== Patches ======"
 bash "$MANIFEST_DIR/patches/import_patches.sh" || exit 1
-bash "$MANIFEST_DIR/microg_refresh.sh"
+bash "$MANIFEST_DIR/microg_refresh.sh" || exit 1
 
 echo "====== Envsetup ======"
 source build/envsetup.sh
@@ -36,9 +36,15 @@ export SKIP_ABI_CHECKS=true
 
 echo "====== Build ======"
 lunch lineage_peridot-cp2a-userdebug || exit 1
-# m installclean
+# m installclean || exit 1
 # -j3: with RBE -j only sets siso --local_jobs (remote jobs come from
 # NINJA_REMOTE_NUM_JOBS). Local kotlinc runs with -Xmx8G each; 6 of them
 # OOM a 30 GB machine.
 m bacon -j3 | tee build-$(date +%Y%m%d-%H%M%S).log
-exit ${PIPESTATUS[0]}
+BUILD_STATUS=${PIPESTATUS[0]}
+if [ "$BUILD_STATUS" -ne 0 ]; then
+    exit "$BUILD_STATUS"
+fi
+
+echo "====== KernelSU init_boot (LKM) ======"
+bash "$MANIFEST_DIR/ksu_patch_init_boot.sh" || exit 1
